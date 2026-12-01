@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+db.sqlite3
+media/
+staticfiles/
+point_e_model_cache/
+modeles/*.pt
+*.pt
+.venv/
+.env
+.DS_Store
+Thumbs.db

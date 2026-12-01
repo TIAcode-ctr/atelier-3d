@@ -1,0 +1,230 @@
+{% extends "generateur/base.html" %}
+{% load static %}
+
+{% block contenu %}
+<div class="app">
+
+  <!-- ============ Panneau de commande ============ -->
+  <aside class="panneau" aria-label="Création">
+    <header class="marque">
+      <svg class="marque__logo" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M16 3l11.5 6.5v13L16 29 4.5 22.5v-13z" fill="#ff7a1a"/>
+        <path d="M16 3l11.5 6.5L16 16 4.5 9.5z" fill="#ffb27a"/>
+        <path d="M16 16v13L4.5 22.5v-13z" fill="#0b2146" opacity=".55"/>
+      </svg>
+      <span class="marque__nom">Atelier 3D</span>
+      {% if mode_demo %}<span class="pastille" title="Formes simples assemblées sans IA, pour tester l'interface">Mode démonstration</span>{% endif %}
+    </header>
+
+    <h1 class="titre">Décrivez un objet.<br>Regardez-le prendre forme.</h1>
+    <p class="intro">Écrivez en français ce que vous imaginez. L'atelier sculpte l'objet en 3D : vous pouvez le tourner, zoomer et le télécharger.</p>
+
+    <form id="formulaire" class="formulaire" novalidate>
+      {% csrf_token %}
+      <label class="champ" for="texte">
+        <span class="champ__libelle">Votre objet</span>
+        <span class="saisie">
+          <textarea id="texte" name="texte" rows="2" maxlength="{{ max_caracteres }}"
+                    placeholder="Une chaise en bois clair au dossier arrondi…"
+                    aria-describedby="erreur-champ compteur" autocomplete="off" spellcheck="true"></textarea>
+          <span id="compteur" class="saisie__compteur" aria-hidden="true"></span>
+        </span>
+      </label>
+      <p id="erreur-champ" class="erreur" role="alert"></p>
+
+      <ul class="exemples" aria-label="Idées de descriptions">
+        {% for e in exemples %}<li><button type="button" class="exemple" data-texte="{{ e }}">{{ e }}</button></li>{% endfor %}
+      </ul>
+
+      <fieldset class="groupe methode">
+        <legend>Méthode</legend>
+        <div class="segments">
+          <label><input type="radio" name="moteur" value="auto" checked><span>Automatique</span></label>
+          <label><input type="radio" name="moteur" value="catalogue"><span>Catalogue</span></label>
+          <label><input type="radio" name="moteur" value="ia"><span>IA (Point-E)</span></label>
+        </div>
+        <p class="aide"><strong>Catalogue</strong> : formes parfaites, lisses et sans trou, instantanées, pour de nombreux objets du quotidien. <strong>IA</strong> : tout objet, mais forme approximative. <strong>Automatique</strong> : catalogue si l'objet y est, IA sinon.</p>
+      </fieldset>
+
+      <fieldset class="groupe couleur">
+        <legend>Couleur</legend>
+        <div class="segments">
+          <label><input type="radio" name="couleur_mode" value="auto" checked><span>Automatique</span></label>
+          <label><input type="radio" name="couleur_mode" value="brut"><span>Du modèle</span></label>
+          <label><input type="radio" name="couleur_mode" value="texte"><span>Du texte</span></label>
+          <label><input type="radio" name="couleur_mode" value="perso"><span>Choisie</span></label>
+        </div>
+        <div class="nuancier" role="group" aria-label="Couleurs proposées">
+          {% for nom, hex in nuancier %}
+          <button type="button" class="pastille-couleur" data-hex="{{ hex }}" style="--c: {{ hex }}" aria-label="{{ nom }}" title="{{ nom }}" aria-pressed="false"></button>
+          {% endfor %}
+          <label class="pastille-libre" title="Autre couleur">
+            <input type="color" id="couleur_hex" value="#ff7a1a" aria-label="Autre couleur">
+          </label>
+        </div>
+        <p class="aide">Automatique : couleurs nettoyées et avivées. Du modèle : telles que Point-E les a produites. Du texte : le mot de couleur de votre description. Choisie : la teinte ci-dessus, en gardant les ombres et lumières.</p>
+        <button type="button" id="bouton-recolorer" class="bouton-secondaire" hidden>Appliquer à l'objet affiché</button>
+      </fieldset>
+
+      <details class="reglages">
+        <summary>Réglages</summary>
+        <div class="reglages__corps">
+          <fieldset class="groupe">
+            <legend>Finesse</legend>
+            <div class="segments">
+              <label><input type="radio" name="qualite" value="rapide" checked><span>Rapide</span></label>
+              <label><input type="radio" name="qualite" value="standard"><span>Standard</span></label>
+              <label><input type="radio" name="qualite" value="haute"><span>Haute définition</span></label>
+            </div>
+            <p class="aide">Rapide : brouillon en quelques secondes. Haute définition : quatre fois plus de points, bien plus long.</p>
+          </fieldset>
+
+          <fieldset class="groupe">
+            <legend>Forme de l'objet</legend>
+            <div class="segments">
+              <label><input type="radio" name="rendu" value="surface" checked><span>Surface</span></label>
+              <label><input type="radio" name="rendu" value="poisson"><span>Surface rapide</span></label>
+              <label><input type="radio" name="rendu" value="points"><span>Nuage de points</span></label>
+            </div>
+            <p class="aide">Surface : lisse, calculée par le modèle. Surface rapide : reconstruction de Poisson sur le processeur, plus brute. Nuage de points : aucune surface.</p>
+          </fieldset>
+
+          <fieldset class="groupe">
+            <legend>Fermeture des trous (IA)</legend>
+            <div class="segments">
+              <label><input type="radio" name="fermeture" value="aucune"><span>Aucune</span></label>
+              <label><input type="radio" name="fermeture" value="normale" checked><span>Normale</span></label>
+              <label><input type="radio" name="fermeture" value="forte"><span>Forte</span></label>
+              <label><input type="radio" name="fermeture" value="maximale"><span>Maximale</span></label>
+            </div>
+            <p class="aide">Rebouche les fentes de l'objet IA pour obtenir un solide continu. Normale : fentes jusqu'à environ 4 % de la taille de l'objet ; Forte : 8 % ; Maximale : 16 %, au prix de détails fins. Une zone entièrement absente ne peut pas être inventée : utilisez alors le catalogue. Sans effet sur le catalogue.</p>
+          </fieldset>
+
+          <div class="groupe">
+            <label class="groupe__tete" for="taille">
+              <span>Taille réelle</span><output id="taille-valeur">50 mm</output>
+            </label>
+            <input id="taille" type="range" min="10" max="200" step="5" value="50">
+            <p class="aide">Plus grande dimension des fichiers STL et URDF (impression 3D, robotique).</p>
+          </div>
+
+          <div class="groupe">
+            <label class="groupe__tete" for="fidelite">
+              <span>Fidélité au texte</span><output id="fidelite-valeur">3.0</output>
+            </label>
+            <input id="fidelite" type="range" min="1" max="8" step="0.5" value="3">
+            <p class="aide">Plus c'est haut, plus l'objet suit votre description, avec moins de variété.</p>
+          </div>
+
+          <div class="groupe">
+            <label class="groupe__tete" for="graine"><span>Variante</span></label>
+            <div class="graine">
+              <input id="graine" type="number" min="0" max="4294967295" inputmode="numeric" placeholder="Au hasard">
+              <button type="button" id="bouton-de" class="icone-bouton" aria-label="Tirer une variante au hasard" title="Variante au hasard">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1"/><circle cx="15" cy="9" r="1"/><circle cx="9" cy="15" r="1"/><circle cx="15" cy="15" r="1"/></svg>
+              </button>
+            </div>
+            <p class="aide">Le même texte avec la même variante redonne le même objet.</p>
+          </div>
+
+          {% if modele_ajuste_disponible %}
+          <label class="case">
+            <input type="checkbox" id="modele_ajuste" checked>
+            <span>Utiliser le modèle ajusté en atelier</span>
+          </label>
+          {% endif %}
+        </div>
+      </details>
+
+      <button type="submit" id="bouton-generer" class="bouton">
+        <span class="bouton__texte">Générer l'objet</span>
+        <span class="bouton__raccourci" aria-hidden="true">Ctrl + Entrée</span>
+      </button>
+    </form>
+
+    <section id="progression" class="progression" hidden aria-live="polite">
+      <div class="progression__ligne">
+        <span id="progression-etape">Création</span>
+        <span id="progression-pct">0 %</span>
+      </div>
+      <div class="progression__piste" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Avancement de la création">
+        <div id="progression-barre" class="progression__barre"></div>
+      </div>
+      <ol id="etapes" class="etapes"></ol>
+    </section>
+
+    <section id="controle" class="controle" hidden aria-labelledby="titre-controle">
+      <h2 id="titre-controle" class="sous-titre">Contrôle de l'objet</h2>
+      <dl id="controle-liste" class="controle__liste"></dl>
+      <p class="aide">Un volume fermé ne garantit ni résistance, ni tolérances, ni imprimabilité : vérifiez dans un trancheur ou en CAO avant tout usage.</p>
+    </section>
+
+    <section class="galerie-bloc" aria-labelledby="titre-galerie">
+      <h2 id="titre-galerie" class="sous-titre">Mes créations</h2>
+      <p id="galerie-vide" class="galerie-vide">Vos objets apparaîtront ici et resteront disponibles sur cet appareil.</p>
+      <ul id="galerie" class="galerie"></ul>
+    </section>
+
+    <footer class="pied">
+      <span>Objets 3D générés par IA : vérifiez le résultat avant tout usage.</span>
+    </footer>
+  </aside>
+
+  <!-- ============ Scène 3D ============ -->
+  <main id="stage" class="scene" aria-label="Visualiseur 3D">
+    <div id="stage-canvas" class="scene__canvas"></div>
+
+    <div class="barre-outils" role="toolbar" aria-label="Commandes du visualiseur">
+      <div class="segments segments--compact" role="radiogroup" aria-label="Matière">
+        <label><input type="radio" name="matiere" value="couleurs" checked><span>Couleurs</span></label>
+        <label><input type="radio" name="matiere" value="argile"><span>Argile</span></label>
+        <label><input type="radio" name="matiere" value="fil"><span>Fil de fer</span></label>
+      </div>
+      <button type="button" id="btn-rotation" class="icone-bouton" aria-pressed="true" aria-label="Rotation automatique" title="Rotation automatique">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4h-4"/></svg>
+      </button>
+      <button type="button" id="btn-vue" class="icone-bouton" aria-label="Recentrer la vue" title="Recentrer la vue">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>
+      </button>
+      <button type="button" id="btn-plein" class="icone-bouton" aria-label="Plein écran" title="Plein écran">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+      </button>
+    </div>
+
+    <p id="stage-vide" class="scene__vide">
+      <strong>Votre objet apparaîtra sur le plateau.</strong>
+      <span>Décrivez-le, ou choisissez une idée.</span>
+    </p>
+
+    <div id="legende" class="legende" hidden>
+      <p id="legende-titre" class="legende__titre"></p>
+      <p id="legende-info" class="legende__info"></p>
+      <p id="legende-note" class="legende__note" hidden></p>
+    </div>
+
+    <details id="telechargements" class="menu-dl" hidden>
+      <summary class="lien-dl">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Télécharger
+      </summary>
+      <ul id="liste-dl" class="menu-dl__liste"></ul>
+    </details>
+
+    <div class="scene__occupe" aria-hidden="true"><span></span></div>
+  </main>
+</div>
+
+{{ creations|json_script:"donnees-creations" }}
+{{ config_app|json_script:"config-app" }}
+{% endblock %}
+
+{% block scripts %}
+<script type="importmap">
+{
+  "imports": {
+    "three": "{% static 'generateur/vendor/three/three.module.js' %}",
+    "three/addons/": "{% static 'generateur/vendor/three/addons/' %}"
+  }
+}
+</script>
+<script type="module" src="{% static 'generateur/js/app.js' %}"></script>
+{% endblock %}

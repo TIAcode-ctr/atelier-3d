@@ -1,0 +1,21 @@
+# --- Application web -------------------------------------------------------
+Django>=5.0,<5.3
+numpy
+scipy
+trimesh
+
+# --- IA (mode "pointe") ----------------------------------------------------
+# Installez d'abord PyTorch adapté à votre machine (voir README.md), puis :
+# transformers 5.x exige PyTorch >= 2.6 ; la version CUDA 12.1 s'arrête à 2.5.1.
+transformers>=4.44,<5
+sentencepiece
+sacremoses
+scikit-image
+# Reconstruction de Poisson (« Surface rapide »), comme au module 6.11 du notebook.
+# Facultatif : sans lui, cette option est simplement indisponible.
+open3d==0.19.0
+# Allège les formes du catalogue (6 fois moins de faces) sans perdre l'étanchéité. Facultatif.
+fast-simplification
+matplotlib
+# Même révision de Point-E que le notebook de l'atelier :
+git+https://github.com/openai/point-e.git@fc8a607c08a3ea804cc82bf1ef8628f88a3a5d2f
