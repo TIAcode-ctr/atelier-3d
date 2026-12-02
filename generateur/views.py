@@ -80,11 +80,7 @@ def index(request):
         ],
         "exemples": [
             "Une chaise rouge moderne",
-            "Une table en bois avec quatre pieds ronds",
             "Un vase bleu élancé",
-            "Une lampe de bureau orange",
-            "Un tabouret de bar noir",
-            "Une tasse blanche",
         ],
     }
     return render(request, "generateur/index.html", contexte)
