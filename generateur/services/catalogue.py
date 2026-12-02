@@ -2957,6 +2957,50 @@ def gobelet_de_voyage(p):
     return parts, 0.0025, ((-r, -r, 0), (r, r, 0.201 * hf))
 
 
+def frigo(p):
+    parts = [
+        ("corps", METAL, boite((0, 0, 0.40), (0.30, 0.325, 0.40), 0.012)),
+        ("porte", BLANC, boite((0, -0.325, 0.40), (0.56, 0.004, 0.34), 0.006)),
+    ]
+    return parts, 0.012, ((-0.30, -0.33, 0), (0.30, 0.33, 0.80))
+
+
+def lave_linge(p):
+    parts = [
+        ("corps", METAL, boite((0, 0, 0.425), (0.30, 0.30, 0.425), 0.012)),
+        ("porte", BLANC, boite((0, -0.30, 0.425), (0.56, 0.004, 0.36), 0.006)),
+    ]
+    return parts, 0.012, ((-0.30, -0.31, 0), (0.30, 0.31, 0.85))
+
+
+def four(p):
+    parts = [
+        ("corps", METAL, boite((0, 0, 0.225), (0.25, 0.25, 0.225), 0.012)),
+        ("porte", BLANC, boite((0, -0.25, 0.225), (0.23, 0.004, 0.19), 0.006)),
+    ]
+    return parts, 0.012, ((-0.25, -0.26, 0), (0.25, 0.26, 0.45))
+
+
+def micro_ondes(p):
+    return [("corps", BLANC, boite((0, 0, 0.15), (0.25, 0.175, 0.15), 0.01))], 0.0, ((-0.25, -0.175, 0), (0.25, 0.175, 0.30))
+
+
+def hotte(p):
+    return [("corps", METAL, boite((0, 0, 0.20), (0.30, 0.20, 0.20), 0.01))], 0.0, ((-0.30, -0.20, 0), (0.30, 0.20, 0.40))
+
+
+def radiateur(p):
+    return [("radiateur", METAL, boite((0, 0, 0.125), (0.20, 0.15, 0.125), 0.008))], 0.0, ((-0.20, -0.15, 0), (0.20, 0.15, 0.25))
+
+
+def aspirateur(p):
+    return [("corps", NOIR, boite((0, 0, 0.225), (0.175, 0.20, 0.225), 0.015))], 0.0, ((-0.175, -0.20, 0), (0.175, 0.20, 0.45))
+
+
+def fer_a_repasser(p):
+    return [("fer", METAL, boite((0, 0, 0.03), (0.20, 0.15, 0.03), 0.005))], 0.0, ((-0.20, -0.15, 0), (0.20, 0.15, 0.06))
+
+
 OBJETS = {
     "chaise": (chaise, "chaise"), "fauteuil": (fauteuil, "fauteuil"), "tabouret": (tabouret, "tabouret"),
     "table": (table, "table"), "table_basse": (table_basse, "table basse"), "bureau": (bureau, "bureau"),
@@ -3276,6 +3320,14 @@ OBJETS = {
     "gobelet_carton_blanc": (gobelet_carton_blanc, "gobelet carton blanc"),
     "fourreau_de_telephone": (fourreau_de_telephone, "fourreau de téléphone"),
     "coque_android": (coque_android, "coque Android"),
+    "frigo": (frigo, "frigo"),
+    "lave_linge": (lave_linge, "lave-linge"),
+    "four": (four, "four"),
+    "micro_ondes": (micro_ondes, "micro-ondes"),
+    "hotte": (hotte, "hotte"),
+    "radiateur": (radiateur, "radiateur"),
+    "aspirateur": (aspirateur, "aspirateur"),
+    "fer_a_repasser": (fer_a_repasser, "fer-a-repasser"),
 }
 NOMS = [libelle for _, libelle in OBJETS.values()]
 
@@ -3747,6 +3799,13 @@ MOTS = {
     "androide": "coque_android",
     "androides": "coque_android",
     "androids": "coque_android",
+    "frigo": "frigo",
+    "refrigateur": "frigo",
+    "refrigerateur": "frigo",
+    "four": "four",
+    "hotte": "hotte",
+    "radiateur": "radiateur",
+    "aspirateur": "aspirateur",
 }
 
 
@@ -3906,6 +3965,14 @@ EXPRESSIONS = {
     ('protege', 'des', 'androids'): 'coque_android',
     ('protege', 'telephone'): 'coque_android',
     ('protege', 'de', 'telephone'): 'coque_android',
+    ('frigo',): 'frigo',
+    ('lave', 'linge'): 'lave_linge',
+    ('four',): 'four',
+    ('micro', 'ondes'): 'micro_ondes',
+    ('hotte',): 'hotte',
+    ('radiateur',): 'radiateur',
+    ('aspirateur',): 'aspirateur',
+    ('fer', 'a', 'repasser'): 'fer_a_repasser',
 }
 
 
