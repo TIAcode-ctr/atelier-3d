@@ -3001,6 +3001,37 @@ def fer_a_repasser(p):
     return [("fer", METAL, boite((0, 0, 0.03), (0.20, 0.15, 0.03), 0.005))], 0.0, ((-0.20, -0.15, 0), (0.20, 0.15, 0.06))
 
 
+def oiseau(p):
+    corps = boite((0, 0, 0.06), (0.05, 0.035, 0.06), 0.008)
+    tete = sphere((0, 0, 0.13), 0.035)
+    return [
+        ("corps", TISSU, corps),
+        ("tete", BLANC, tete),
+    ], 0.012, ((-0.05, -0.035, 0), (0.05, 0.035, 0.165))
+
+
+def maison(p):
+    corps = boite((0, 0, 0.15), (0.225, 0.175, 0.15), 0.01)
+    toit = boite((0, 0, 0.375), (0.25, 0.20, 0.075), 0.01)
+    return [
+        ("corps", BOIS, corps),
+        ("toit", BOIS_FONCE, toit),
+    ], 0.012, ((-0.25, -0.20, 0), (0.25, 0.20, 0.45))
+
+
+def livre(p):
+    return [("livre", BOIS, boite((0, 0, 0.0125), (0.10, 0.07, 0.0125), 0.004))], 0.0, ((-0.10, -0.07, 0), (0.10, 0.07, 0.025))
+
+
+def stylo(p):
+    corps = boite((0, 0, 0.02), (0.008, 0.004, 0.02), 0.002)
+    bec = boite((0, 0, 0.045), (0.009, 0.005, 0.008), 0.002)
+    return [
+        ("corps", METAL, corps),
+        ("bec", ORANGE, bec),
+    ], 0.012, ((-0.009, -0.005, 0), (0.009, 0.005, 0.049))
+
+
 OBJETS = {
     "chaise": (chaise, "chaise"), "fauteuil": (fauteuil, "fauteuil"), "tabouret": (tabouret, "tabouret"),
     "table": (table, "table"), "table_basse": (table_basse, "table basse"), "bureau": (bureau, "bureau"),
@@ -3328,6 +3359,10 @@ OBJETS = {
     "radiateur": (radiateur, "radiateur"),
     "aspirateur": (aspirateur, "aspirateur"),
     "fer_a_repasser": (fer_a_repasser, "fer-a-repasser"),
+    "oiseau": (oiseau, "oiseau"),
+    "maison": (maison, "maison"),
+    "livre": (livre, "livre"),
+    "stylo": (stylo, "stylo"),
 }
 NOMS = [libelle for _, libelle in OBJETS.values()]
 
@@ -3806,6 +3841,14 @@ MOTS = {
     "hotte": "hotte",
     "radiateur": "radiateur",
     "aspirateur": "aspirateur",
+    "oiseau": "oiseau",
+    "oiseaux": "oiseau",
+    "maison": "maison",
+    "maisons": "maison",
+    "livre": "livre",
+    "livres": "livre",
+    "stylo": "stylo",
+    "stylos": "stylo",
 }
 
 
@@ -3973,6 +4016,10 @@ EXPRESSIONS = {
     ('radiateur',): 'radiateur',
     ('aspirateur',): 'aspirateur',
     ('fer', 'a', 'repasser'): 'fer_a_repasser',
+    ('oiseau',): 'oiseau',
+    ('maison',): 'maison',
+    ('livre',): 'livre',
+    ('stylo',): 'stylo',
 }
 
 
