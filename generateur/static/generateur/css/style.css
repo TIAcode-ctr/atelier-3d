@@ -389,7 +389,7 @@ input[type=range] { width: 100%; accent-color: var(--orange); }
 
 @media (max-width: 920px) {
   .app { display: flex; flex-direction: column; height: auto; min-height: 100dvh; }
-  .scene { order: -1; flex: none; height: 60dvh; min-height: 340px; }
+  .scene { flex: none; height: 60dvh; min-height: 340px; }
   .panneau { overflow: visible; border-right: 0; border-top: 1px solid var(--trait); }
   .marque { margin-bottom: 26px; }
   .barre-outils { top: 10px; right: 10px; left: 10px; justify-content: space-between; }
