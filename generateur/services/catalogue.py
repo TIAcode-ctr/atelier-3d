@@ -3032,6 +3032,53 @@ def stylo(p):
     ], 0.012, ((-0.009, -0.005, 0), (0.009, 0.005, 0.049))
 
 
+def chat(p):
+    corps = boite((0, 0, 0.05), (0.055, 0.04, 0.05), 0.008)
+    tete = sphere((0, 0, 0.10), 0.035)
+    return [
+        ("corps", TISSU, corps),
+        ("tete", BLANC, tete),
+    ], 0.012, ((-0.055, -0.04, 0), (0.055, 0.04, 0.135))
+
+
+def chien(p):
+    corps = boite((0, 0, 0.14), (0.09, 0.06, 0.14), 0.015)
+    tete = boite((0, -0.075, 0.27), (0.05, 0.05, 0.05), 0.01)
+    return [
+        ("corps", TISSU, corps),
+        ("tete", BLANC, tete),
+    ], 0.012, ((-0.09, -0.125, 0), (0.09, 0.125, 0.295))
+
+
+def poisson(p):
+    return [("poisson", VERT, boite((0, 0, 0.05), (0.05, 0.02, 0.05), 0.008))], 0.0, ((-0.05, -0.02, 0), (0.05, 0.02, 0.1))
+
+
+def lave_vaisselle(p):
+    return [("corps", METAL, boite((0, 0, 0.20), (0.30, 0.28, 0.20), 0.012))], 0.0, ((-0.30, -0.28, 0), (0.30, 0.28, 0.40))
+
+
+def grill(p):
+    corps = boite((0, 0, 0.175), (0.25, 0.20, 0.175), 0.012)
+    manche = boite((0, -0.225, 0.20), (0.02, 0.02, 0.12), 0.006)
+    return [
+        ("corps", METAL, corps),
+        ("manche", BOIS, manche),
+    ], 0.012, ((-0.25, -0.235, 0), (0.25, 0.235, 0.295))
+
+
+def frittoir(p):
+    return [("corps", METAL, boite((0, 0, 0.20), (0.25, 0.20, 0.20), 0.012))], 0.0, ((-0.25, -0.20, 0), (0.25, 0.20, 0.40))
+
+
+def petrin(p):
+    return [("petrin", METAL, cylindre((0, 0, 0.20), 0.13, 0.20))], 0.0, ((-0.13, -0.13, 0), (0.13, 0.13, 0.40))
+
+
+def ski(p):
+    return [("ski", TERRE, boite((0, 0, 0.015), (0.28, 0.045, 0.015), 0.006))], 0.0, ((-0.28, -0.045, 0), (0.28, 0.045, 0.03))
+
+
 OBJETS = {
     "chaise": (chaise, "chaise"), "fauteuil": (fauteuil, "fauteuil"), "tabouret": (tabouret, "tabouret"),
     "table": (table, "table"), "table_basse": (table_basse, "table basse"), "bureau": (bureau, "bureau"),
@@ -3363,6 +3410,14 @@ OBJETS = {
     "maison": (maison, "maison"),
     "livre": (livre, "livre"),
     "stylo": (stylo, "stylo"),
+    "chat": (chat, "chat"),
+    "chien": (chien, "chien"),
+    "poisson": (poisson, "poisson"),
+    "lave_vaisselle": (lave_vaisselle, "lave-vaisselle"),
+    "grill": (grill, "grill"),
+    "frittoir": (frittoir, "frittoir"),
+    "petrin": (petrin, "petrin"),
+    "ski": (ski, "ski"),
 }
 NOMS = [libelle for _, libelle in OBJETS.values()]
 
@@ -3849,6 +3904,14 @@ MOTS = {
     "livres": "livre",
     "stylo": "stylo",
     "stylos": "stylo",
+    "chat": "chat",
+    "chien": "chien",
+    "poisson": "poisson",
+    "lave_vaisselle": "lave-vaisselle",
+    "grill": "grill",
+    "frittoir": "frittoir",
+    "petrin": "petrin",
+    "ski": "ski",
 }
 
 
@@ -4020,6 +4083,14 @@ EXPRESSIONS = {
     ('maison',): 'maison',
     ('livre',): 'livre',
     ('stylo',): 'stylo',
+    ('chat',): 'chat',
+    ('chien',): 'chien',
+    ('poisson',): 'poisson',
+    ('lave', 'vaisselle'): 'lave_vaisselle',
+    ('grill',): 'grill',
+    ('frittoir',): 'frittoir',
+    ('petrin',): 'petrin',
+    ('ski',): 'ski',
 }
 
 
