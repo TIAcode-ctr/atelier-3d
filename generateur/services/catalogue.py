@@ -3033,50 +3033,153 @@ def stylo(p):
 
 
 def chat(p):
-    corps = boite((0, 0, 0.05), (0.055, 0.04, 0.05), 0.008)
-    tete = sphere((0, 0, 0.10), 0.035)
-    return [
+    """Chat assis : corps fuselé, poitrine, cou, tête ronde, museau, oreilles, yeux et queue dressée."""
+    corps = boite((0, 0.002, 0.055), (0.050, 0.038, 0.055), 0.012)
+    poitrine = boite((0, -0.012, 0.075), (0.042, 0.028, 0.045), 0.010)
+    cou = boite((0, -0.006, 0.112), (0.034, 0.028, 0.030), 0.008)
+    tete = sphere((0, -0.006, 0.152), 0.040)
+    museau = boite((0, -0.040, 0.146), (0.022, 0.014, 0.013), 0.006)
+    queue = capsule((0, 0.045, 0.085), 0.012, 0.045)
+    parts = [
         ("corps", TISSU, corps),
+        ("poitrine", TISSU, poitrine),
+        ("cou", TISSU, cou),
         ("tete", BLANC, tete),
-    ], 0.012, ((-0.055, -0.04, 0), (0.055, 0.04, 0.135))
+        ("museau", BLANC, museau),
+        ("queue", TISSU, queue),
+    ]
+    for s in (-1, 1):
+        parts.append(("oreille", BLANC, capsule((s * 0.027, -0.004, 0.188), 0.011, 0.012)))
+        parts.append(("oeil", NOIR, sphere((s * 0.015, -0.041, 0.165), 0.006)))
+    return parts, 0.007, ((-0.055, -0.058, 0), (0.055, 0.062, 0.212))
 
 
 def chien(p):
-    corps = boite((0, 0, 0.14), (0.09, 0.06, 0.14), 0.015)
-    tete = boite((0, -0.075, 0.27), (0.05, 0.05, 0.05), 0.01)
-    return [
-        ("corps", TISSU, corps),
-        ("tete", BLANC, tete),
-    ], 0.012, ((-0.09, -0.125, 0), (0.09, 0.125, 0.295))
+    """Chien debout : corps, poitrine, cou, tête, museau, truffe, oreilles, quatre pattes et queue."""
+    corps = boite((0, 0.012, 0.155), (0.068, 0.048, 0.088), 0.016)
+    poitrine = boite((0, -0.036, 0.150), (0.054, 0.040, 0.070), 0.014)
+    cou = boite((0, -0.068, 0.215), (0.040, 0.034, 0.045), 0.010)
+    tete = boite((0, -0.104, 0.262), (0.047, 0.044, 0.042), 0.012)
+    museau = boite((0, -0.152, 0.246), (0.030, 0.022, 0.024), 0.008)
+    queue = capsule((0, 0.058, 0.205), 0.014, 0.055)
+    parts = [
+        ("corps", TERRE, corps),
+        ("poitrine", TERRE, poitrine),
+        ("cou", TERRE, cou),
+        ("tete", TERRE, tete),
+        ("museau", BLANC, museau),
+        ("queue", TERRE, queue),
+        ("truffe", NOIR, sphere((0, -0.175, 0.252), 0.010)),
+    ]
+    for s in (-1, 1):
+        parts.append(("oreille", BOIS_FONCE, capsule((s * 0.040, -0.098, 0.306), 0.012, 0.018)))
+        parts.append(("oeil", NOIR, sphere((s * 0.022, -0.146, 0.276), 0.007)))
+        parts.append(("patte avant", TERRE, cylindre((s * 0.042, -0.030, 0.045), 0.023, 0.045, 0.008)))
+        parts.append(("patte arriere", TERRE, cylindre((s * 0.042, 0.045, 0.045), 0.025, 0.045, 0.008)))
+    return parts, 0.010, ((-0.075, -0.19, 0), (0.075, 0.075, 0.34))
 
 
 def poisson(p):
-    return [("poisson", VERT, boite((0, 0, 0.05), (0.05, 0.02, 0.05), 0.008))], 0.0, ((-0.05, -0.02, 0), (0.05, 0.02, 0.1))
+    """Poisson couché : corps fuselé, nageoires caudale, dorsale et ventrale, deux yeux."""
+    corps = capsule((0, 0, 0.036), 0.030, 0.075, axe="x")
+    queue = boite((0.112, 0, 0.036), (0.030, 0.006, 0.028), 0.005)
+    dorsale = boite((0, 0, 0.070), (0.042, 0.005, 0.012), 0.004)
+    ventrale = boite((0, 0, 0.006), (0.030, 0.004, 0.006), 0.003)
+    parts = [
+        ("corps", ORANGE, corps),
+        ("nageoire caudale", ORANGE, queue),
+        ("nageoire dorsale", ORANGE, dorsale),
+        ("nageoire ventrale", ORANGE, ventrale),
+    ]
+    for s in (-1, 1):
+        parts.append(("oeil", NOIR, sphere((-0.072, s * 0.029, 0.046), 0.007)))
+    return parts, 0.006, ((-0.11, -0.038, 0), (0.145, 0.038, 0.086))
 
 
 def lave_vaisselle(p):
-    return [("corps", METAL, boite((0, 0, 0.20), (0.30, 0.28, 0.20), 0.012))], 0.0, ((-0.30, -0.28, 0), (0.30, 0.28, 0.40))
+    """Lave-vaisselle : cuve inox, porte émaillée, poignée, bandeau de commande et bouton."""
+    corps = boite((0, 0, 0.22), (0.30, 0.28, 0.22), 0.014)
+    porte = boite((0, -0.281, 0.20), (0.27, 0.006, 0.165), 0.008)
+    poignee = capsule((0, -0.294, 0.345), 0.012, 0.145, axe="x")
+    bandeau = boite((0, -0.278, 0.408), (0.265, 0.012, 0.030), 0.004)
+    parts = [
+        ("corps", METAL, corps),
+        ("porte", BLANC, porte),
+        ("poignee", METAL, poignee),
+        ("bandeau", NOIR, bandeau),
+        ("bouton", METAL, cylindre((0.205, -0.292, 0.408), 0.017, 0.005, 0.002, axe="y")),
+    ]
+    return parts, 0.008, ((-0.31, -0.31, 0), (0.31, 0.29, 0.44))
 
 
 def grill(p):
-    corps = boite((0, 0, 0.175), (0.25, 0.20, 0.175), 0.012)
-    manche = boite((0, -0.225, 0.20), (0.02, 0.02, 0.12), 0.006)
-    return [
+    """Grill électrique : socle, plaque de cuisson, support, poignée bois, pieds et thermostat."""
+    corps = boite((0, 0, 0.105), (0.25, 0.19, 0.055), 0.012)
+    plaque = boite((0, 0, 0.172), (0.26, 0.20, 0.012), 0.006)
+    support = boite((0, -0.213, 0.172), (0.060, 0.020, 0.012), 0.004)
+    poignee = capsule((0, -0.238, 0.172), 0.014, 0.095, axe="x")
+    parts = [
         ("corps", METAL, corps),
-        ("manche", BOIS, manche),
-    ], 0.012, ((-0.25, -0.235, 0), (0.25, 0.235, 0.295))
+        ("plaque", NOIR, plaque),
+        ("support", METAL, support),
+        ("poignee", BOIS, poignee),
+        ("bouton", METAL, cylindre((0.175, -0.195, 0.105), 0.020, 0.008, 0.003, axe="y")),
+    ]
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            parts.append(("pied", NOIR, cylindre((sx * 0.19, sy * 0.14, 0.028), 0.018, 0.028, 0.005)))
+    return parts, 0.008, ((-0.27, -0.255, 0), (0.27, 0.21, 0.19))
 
 
 def frittoir(p):
-    return [("corps", METAL, boite((0, 0, 0.20), (0.25, 0.20, 0.20), 0.012))], 0.0, ((-0.25, -0.20, 0), (0.25, 0.20, 0.40))
+    """Friteuse : cuve inox arrondie, couvercle bombé, bouton et deux poignées latérales."""
+    corps = revolution((0, 0, 0), [(0, 0.130), (0.015, 0.155), (0.145, 0.165), (0.150, 0.150)])
+    couvercle = revolution((0, 0, 0.143), [(0, 0.160), (0.020, 0.140), (0.045, 0.070)])
+    parts = [
+        ("corps", METAL, corps),
+        ("couvercle", METAL, couvercle),
+        ("bouton", NOIR, sphere((0, 0, 0.195), 0.018)),
+    ]
+    for s in (-1, 1):
+        parts.append(("poignee", NOIR, capsule((s * 0.170, 0, 0.115), 0.014, 0.050, axe="y")))
+    return parts, 0.008, ((-0.19, -0.19, 0), (0.19, 0.19, 0.215))
 
 
 def petrin(p):
-    return [("petrin", METAL, cylindre((0, 0, 0.20), 0.13, 0.20))], 0.0, ((-0.13, -0.13, 0), (0.13, 0.13, 0.40))
+    """Pétrin : base, colonne, bras, cuve inox, crochet pétrisseur et bouton de réglage."""
+    base = boite((0, 0.02, 0.030), (0.200, 0.160, 0.030), 0.012)
+    colonne = boite((0, 0.105, 0.175), (0.040, 0.050, 0.145), 0.010)
+    bras = boite((0, 0.020, 0.330), (0.042, 0.145, 0.030), 0.010)
+    bol = revolution((0, -0.030, 0.056), [(0, 0.120), (0.020, 0.150), (0.100, 0.160), (0.120, 0.150)], mur=0.010, fond=0.020)
+    crochet = capsule((0, -0.030, 0.232), 0.016, 0.070)
+    parts = [
+        ("base", NOIR, base),
+        ("colonne", NOIR, colonne),
+        ("bras", NOIR, bras),
+        ("bol", METAL, bol),
+        ("crochet", METAL, crochet),
+        ("bouton", METAL, cylindre((0.150, -0.150, 0.034), 0.030, 0.014, 0.006, axe="y")),
+    ]
+    return parts, 0.010, ((-0.21, -0.20, 0), (0.21, 0.19, 0.37))
 
 
 def ski(p):
-    return [("ski", TERRE, boite((0, 0, 0.015), (0.28, 0.045, 0.015), 0.006))], 0.0, ((-0.28, -0.045, 0), (0.28, 0.045, 0.03))
+    """Ski : semelle, planche, spatule relevée, talon, fixation et chaussure."""
+    semelle = boite((0, 0, 0.005), (0.300, 0.048, 0.005), 0.004)
+    planche = boite((0, 0, 0.016), (0.300, 0.046, 0.008), 0.005)
+    spatule = boite((0.295, 0, 0.030), (0.030, 0.044, 0.012), 0.006)
+    talon = boite((-0.290, 0, 0.020), (0.025, 0.044, 0.008), 0.005)
+    fixation = boite((0, -0.020, 0.033), (0.060, 0.030, 0.010), 0.006)
+    chaussure = boite((0, -0.020, 0.058), (0.050, 0.028, 0.016), 0.010)
+    parts = [
+        ("semelle", NOIR, semelle),
+        ("planche", TERRE, planche),
+        ("spatule", TERRE, spatule),
+        ("talon", TERRE, talon),
+        ("fixation", NOIR, fixation),
+        ("chaussure", NOIR, chaussure),
+    ]
+    return parts, 0.006, ((-0.32, -0.05, 0), (0.33, 0.05, 0.078))
 
 
 OBJETS = {
@@ -3415,7 +3518,7 @@ OBJETS = {
     "poisson": (poisson, "poisson"),
     "lave_vaisselle": (lave_vaisselle, "lave-vaisselle"),
     "grill": (grill, "grill"),
-    "frittoir": (frittoir, "frittoir"),
+    "frittoir": (frittoir, "friteuse"),
     "petrin": (petrin, "petrin"),
     "ski": (ski, "ski"),
 }
@@ -3910,6 +4013,8 @@ MOTS = {
     "lave_vaisselle": "lave-vaisselle",
     "grill": "grill",
     "frittoir": "frittoir",
+    "friteuse": "frittoir",
+    "friteuses": "frittoir",
     "petrin": "petrin",
     "ski": "ski",
 }
@@ -4089,6 +4194,8 @@ EXPRESSIONS = {
     ('lave', 'vaisselle'): 'lave_vaisselle',
     ('grill',): 'grill',
     ('frittoir',): 'frittoir',
+    ('friteuse',): 'frittoir',
+    ('friteuse', 'electrique'): 'frittoir',
     ('petrin',): 'petrin',
     ('ski',): 'ski',
 }
